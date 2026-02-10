@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผลงานและกิจกรรม ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f5ff;                /* ม่วงขาวอ่อนมาก นุ่ม ๆ */
+            --soft-lavender: #f0eaff;     /* ม่วงนุ่มสุด ๆ พื้นหลังการ์ด */
+            --pastel-purple: #d7c3ff;     /* ม่วงพาสเทลหลัก */
+            --sweet-lilac: #b19cd9;       /* ม่วงหวานสดใส สำหรับ accent */
+            --light-lavender: #e6d9ff;    /* ม่วงลาเวนเดอร์อ่อน สำหรับ hover/bg */
+            --text: #5c4b7a;              /* เทาหม่วงนวล อ่านง่ายสบายตา */
+            --text-dark: #4a3b66;         /* เข้มขึ้นนิดสำหรับหัวข้อ */
+            --accent: #a78bff;            /* ม่วงสดใสสำหรับ hover/link */
+            --shadow: rgba(167, 139, 255, 0.18); /* เงาสีม่วงอ่อน */
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Itim", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg) 0%, #f0e6ff 100%);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(45deg, var(--pastel-purple) 0%, var(--light-lavender) 100%);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 80px 20px 60px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 0 3px 10px rgba(167, 139, 255, 0.3);
+            animation: glowPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                text-shadow: 0 0 10px #d7c3ff, 0 0 20px #b19cd9;
+                transform: scale(1);
+            }
+            100% {
+                text-shadow: 0 0 25px #a78bff, 0 0 40px #b19cd9;
+                transform: scale(1.03);
+            }
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: floatUp 1.2s ease-out forwards;
+            animation-delay: 0.3s;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        section h2 {
+            color: var(--text-dark);
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            animation: glowPulse 4s ease-in-out infinite alternate;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pastel-purple), var(--sweet-lilac));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        @keyframes floatUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-container {
+            text-align: center;
+            margin: 0 auto 25px auto;
+            width: 100%;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #ffffff;
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: transform 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08);
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .link-item {
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--soft-lavender) 100%);
+            border-radius: 16px;
+            border: 2px solid #e0d4ff;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(167, 139, 255, 0.25);
+            border-color: var(--accent);
+        }
+
+        .link-item a {
+            font-size: 1.25em;
+            font-weight: bold;
+            color: var(--sweet-lilac);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .link-item a:hover {
+            color: var(--accent);
+        }
+
+        .link-item span {
+            display: block;
+            margin-top: 10px;
+            color: #6a5a8c;
+            font-size: 1.05em;
+        }
+
+        .portfolio-img {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto 10px;
+            border-radius: 16px;
+            border: 5px solid var(--light-lavender);
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-img:hover {
+            transform: scale(1.05);
+        }
+
+        nav#menu-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px var(--shadow);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        nav#menu-bar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav#menu-bar a {
+            font-size: 2em;
+            color: #7a68a8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        nav#menu-bar a:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        nav#menu-bar a.active {
+            color: var(--sweet-lilac);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 60px;
+            color: #8a7ab5;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5em; }
+            section { margin: 30px 15px; padding: 25px 20px; }
+            .link-item a { font-size: 1.15em; flex-direction: column; align-items: flex-start; }
+            nav#menu-bar { padding: 10px 20px; }
+            nav#menu-bar ul { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="profile-container">
+            <img src="c:\Users\pan\Downloads\ฟ้าใาส.jpg"
+                 alt="รูปประจำตัว นางสาวเพียงขวัญ ฮุยเฮ้า" class="profile-pic">
+        </div>
+        <h1>ผลงานและกิจกรรม ♡</h1>
+    </header>
+
+   
+
+    <!-- ผลงานเกียรติบัตร -->
+    <section id="portfolio">
+        <h2>ผลงานเกียรติบัตร ♡</h2>
+        <ul class="link-list">
+           
+            <!-- อันอื่น ๆ ตามเดิม สามารถ copy-paste pattern ได้เลยค่ะ -->
+            <!-- THAI MOOC HTML/CSS -->
+            <li class="link-item">
+                <h3>CERTIFICATE OF COMPLETION THAI MOOC</h3>
+                <span>— สู่การเป็นนักพัฒนาเว็บ: การสร้างหน้าเว็บเบื้องต้นด้วย HTML และ CSS (10 ชั่วโมง) โดย จุฬาลงกรณ์มหาวิทยาลัย ...</span>
+                <img src="c:\Users\pan\Downloads\ilovepdf_pages-to-jpg\ฟ้าใส_page-0001.jpg"
+                     alt="เกียรติบัตร THAI MOOC HTML CSS" class="portfolio-img">
+            </li>
+
+            <!-- English version -->
+            <li class="link-item">
+                <h3>CERTIFICATE OF COMPLETION THAI MOOC</h3>
+                <span>— Creating a Basic Web Page with HTML and CSS (10 Hours) Awarded by Chulalongkorn University ...</span>
+                <img src="c:\Users\pan\Downloads\ilovepdf_pages-to-jpg\ฟ้าใส_page-0002.jpg"
+                     alt="Certificate THAI MOOC English" class="portfolio-img">
+            </li>
+        </ul>
+    </section>
+
+    <nav id="menu-bar">
+        <ul>
+            <li><a href="index.html" class="menu-btn">« หน้าหลัก</a></li>
+            <li><a href="ผลงาน.html" class="menu-btn active">ผลงาน »</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+        ♡ ขอบคุณที่แวะมาชมนะคะ ♡
+    </footer>
+
+</body>
+</html>

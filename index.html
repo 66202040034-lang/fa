@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัว - นางสาวเพียงขวัญ ฮุยเฮ้า</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Roboto:wght@400;500&display=swap">
+    <style>
+        :root {
+            --bg: #f5f0ff;                /* ม่วงขาวอ่อนมาก */
+            --soft-purple: #efe6ff;       /* ม่วงนุ่มสุด ๆ */
+            --pastel-purple: #d1b3ff;     /* ม่วงพาสเทลหลัก */
+            --sweet-lavender: #a78bff;    /* ม่วงหวานสดใส */
+            --light-lilac: #e6d9ff;       /* ม่วงลาเวนเดอร์อ่อน */
+            --text: #5c4b7a;              /* เทาหม่วงนวล อ่านสบาย */
+            --text-dark: #4a3b66;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Itim", "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg) 0%, #f0e6ff 100%);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--pastel-purple) 0%, #e6d9ff 100%);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 90px 20px 70px;
+            box-shadow: 0 8px 25px rgba(167, 139, 255, 0.18);
+        }
+
+        header h1 {
+            font-family: "Itim", sans-serif;
+            font-size: 3.2em;
+            margin: 0;
+            color: #4a3b66;
+            display: inline-block;
+            animation: bouncy 2.5s infinite ease-in-out;
+        }
+
+        @keyframes bouncy {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        header h1, section h2 {
+            animation: glowPulse 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 8px #d1b3ff, 0 0 16px #a78bff; transform: scale(1); }
+            100% { text-shadow: 0 0 20px #b399ff, 0 0 35px #a78bff; transform: scale(1.02); }
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: floatUp 1.5s ease-out forwards;
+            background-color: var(--card-bg);
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(167, 139, 255, 0.15);
+            max-width: 900px;
+            transition: transform 0.3s ease;
+        }
+
+        section:hover { transform: translateY(-8px); }
+
+        #about { animation-delay: 0.4s; }
+        #skills { animation-delay: 0.7s; }
+        #contact { animation-delay: 1s; }
+
+        @keyframes floatUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        section h2 {
+            font-family: "Itim", sans-serif;
+            font-size: 2.4em;
+            color: #4a3b66;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--sweet-lavender);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--soft-purple);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(167, 139, 255, 0.12);
+            transition: all 0.35s ease;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(167, 139, 255, 0.22);
+            border-color: var(--sweet-lavender);
+        }
+
+        .skill-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--pastel-purple);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .skill-card p {
+            padding: 18px 15px;
+            margin: 0;
+            font-size: 1.25em;
+            color: #4a3b66;
+            font-weight: 500;
+        }
+
+        ul { list-style: none; padding: 0; }
+        ul li {
+            background: var(--light-lilac);
+            margin: 12px 0;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border-left: 5px solid var(--pastel-purple);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        ul li:hover {
+            background: #e6d9ff;
+            border-left-color: var(--sweet-lavender);
+            transform: translateX(8px);
+        }
+
+        a { color: var(--sweet-lavender); text-decoration: none; font-weight: 500; }
+        a:hover { color: #b399ff; text-decoration: underline wavy #d1b3ff 2px; }
+
+        nav#menu-bar {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        nav#menu-bar ul {
+            display: inline-flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(167, 139, 255, 0.12);
+        }
+        nav#menu-bar a {
+            font-size: 1.8em;
+            color: #7a68a8;
+            transition: all 0.3s ease;
+        }
+        nav#menu-bar a.active, nav#menu-bar a:hover {
+            color: var(--sweet-lavender);
+            transform: scale(1.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(245, 240, 255, 0.75);
+            color: #7a6f9c;
+            font-size: 1em;
+            margin-top: 50px;
+            animation: bouncyHeart 3s infinite ease-in-out;
+        }
+
+        @keyframes bouncyHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 70px 15px 50px; }
+            header h1 { font-size: 2.6em; }
+            section { padding: 25px; margin: 30px 15px; }
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(167, 139, 255, 0.35);
+            transition: transform 0.3s ease;
+            display: block;
+            margin: 0 auto 30px;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="c:\Users\pan\Downloads\ฟ้าใาส.jpg" 
+             alt="รูปประจำตัว" class="profile-pic">
+        <h1>ยินดีต้อนรับสู่หน้าแนะนำตัว ♡</h1>
+        <p>นางสาวเพียงขวัญ ฮุยเฮ้า</p>
+    </header>
+
+    <div class="container">
+
+        <section id="about">
+            <h2>เกี่ยวกับฉัน</h2>
+            <p>สวัสดีค่ะ ♡ ฉันชอบสีม่วง ชอบสิ่งของสีม่วง</p>
+            <p>ยินดีที่ได้รู้จักทุกคนเลยย~</p>
+        </section>
+
+        <section id="skills">
+            <h2>ทักษะความถนัด ♡</h2>
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <img src="c:\Users\pan\Downloads\ฟ้าใาส.jpg22.jpg">
+                    <p>ทักษะกีฬามวยสากล</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="c:\Users\pan\Downloads\ฟ้าใาส.jpg33.jpg">
+                    <p>เต้นกีฬาสี</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>ช่องทางการติดต่อ</h2>
+            <ul>
+                <li>LINE: <a href="https://line.me/ti/p/TK9OcZ__xi" target="_blank">เพียงขวัญ ฮุยเฮ้า</a></li>
+                <li>Facebook: <a href="https://www.facebook.com/share/1C8frzgYnz/?mibextid=wwXIfr" target="_blank">ฟ้า ใสฯ.</a></li>
+                <li>เบอร์โทร: 092-880-3562</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <nav id="menu-bar">
+        <ul>
+            <li><a href="index.html" class="menu-btn active">« หน้าหลัก</a></li>
+            <li><a href="ผลงาน.html" class="menu-btn ">ผลงาน »</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+        ♡ ขอบคุณที่แวะมาชมนะคะ ♡
+    </footer>
+
+</body>
+</html>
